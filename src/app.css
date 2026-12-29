@@ -1,93 +1,52 @@
-@import url("m3-svelte/misc/styles.css");
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-  }
-  :root, ::backdrop {
---m3-scheme-primary: 8 28 0;
---m3-scheme-on-primary: 255 255 255;
---m3-scheme-primary-container: 25 50 8;
---m3-scheme-on-primary-container: 126 156 103;
---m3-scheme-inverse-primary: 176 208 150;
---m3-scheme-secondary: 86 98 75;
---m3-scheme-on-secondary: 255 255 255;
---m3-scheme-secondary-container: 215 228 199;
---m3-scheme-on-secondary-container: 90 102 79;
---m3-scheme-tertiary: 47 8 37;
---m3-scheme-on-tertiary: 255 255 255;
---m3-scheme-tertiary-container: 71 29 59;
---m3-scheme-on-tertiary-container: 187 130 166;
---m3-scheme-error: 186 26 26;
---m3-scheme-on-error: 255 255 255;
---m3-scheme-error-container: 255 218 214;
---m3-scheme-on-error-container: 147 0 10;
---m3-scheme-background: 250 250 243;
---m3-scheme-on-background: 26 28 24;
---m3-scheme-surface: 250 250 243;
---m3-scheme-on-surface: 26 28 24;
---m3-scheme-surface-variant: 224 228 214;
---m3-scheme-on-surface-variant: 68 72 62;
---m3-scheme-inverse-surface: 47 49 44;
---m3-scheme-inverse-on-surface: 241 241 234;
---m3-scheme-outline: 116 121 109;
---m3-scheme-outline-variant: 196 200 187;
---m3-scheme-shadow: 0 0 0;
---m3-scheme-scrim: 0 0 0;
---m3-scheme-surface-dim: 218 218 212;
---m3-scheme-surface-bright: 250 250 243;
---m3-scheme-surface-container-lowest: 255 255 255;
---m3-scheme-surface-container-low: 244 244 237;
---m3-scheme-surface-container: 238 238 231;
---m3-scheme-surface-container-high: 233 232 226;
---m3-scheme-surface-container-highest: 227 227 220;
---m3-scheme-surface-tint: 74 102 54;
-  }
+@import "m3-svelte/etc/styles.css";
+@import "m3-svelte/etc/recommended-styles.css";
+@function --m3-density(--size) {
+  result: var(--size);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-  }
-  :root, ::backdrop {
---m3-scheme-primary: 176 208 150;
---m3-scheme-on-primary: 29 55 12;
---m3-scheme-primary-container: 25 50 8;
---m3-scheme-on-primary-container: 126 156 103;
---m3-scheme-inverse-primary: 74 102 54;
---m3-scheme-secondary: 190 203 175;
---m3-scheme-on-secondary: 41 52 32;
---m3-scheme-secondary-container: 65 77 55;
---m3-scheme-on-secondary-container: 176 189 162;
---m3-scheme-tertiary: 242 180 218;
---m3-scheme-on-tertiary: 76 33 63;
---m3-scheme-tertiary-container: 71 29 59;
---m3-scheme-on-tertiary-container: 187 130 166;
---m3-scheme-error: 255 180 171;
---m3-scheme-on-error: 105 0 5;
---m3-scheme-error-container: 147 0 10;
---m3-scheme-on-error-container: 255 218 214;
---m3-scheme-background: 18 20 16;
---m3-scheme-on-background: 227 227 220;
---m3-scheme-surface: 18 20 16;
---m3-scheme-on-surface: 227 227 220;
---m3-scheme-surface-variant: 68 72 62;
---m3-scheme-on-surface-variant: 196 200 187;
---m3-scheme-inverse-surface: 227 227 220;
---m3-scheme-inverse-on-surface: 47 49 44;
---m3-scheme-outline: 142 146 134;
---m3-scheme-outline-variant: 68 72 62;
---m3-scheme-shadow: 0 0 0;
---m3-scheme-scrim: 0 0 0;
---m3-scheme-surface-dim: 18 20 16;
---m3-scheme-surface-bright: 56 58 53;
---m3-scheme-surface-container-lowest: 13 15 11;
---m3-scheme-surface-container-low: 26 28 24;
---m3-scheme-surface-container: 30 32 28;
---m3-scheme-surface-container-high: 41 43 38;
---m3-scheme-surface-container-highest: 52 53 49;
---m3-scheme-surface-tint: 176 208 150;
-  }
+:root {
+  color-scheme: light dark;
 }
-
-html {
-  background-color: rgb(var(--m3-scheme-surface-container-lowest));
+@layer tokens {
+  :root {
+    --m3c-surface: light-dark(#f9faf1, #0c0f0a);
+    --m3c-surface-container-lowest: light-dark(#fff, #000);
+    --m3c-surface-container-low: light-dark(#f3f5e9, #11140e);
+    --m3c-surface-container: light-dark(#ecefe3, #171b13);
+    --m3c-surface-container-high: light-dark(#e6eadc, #1d2119);
+    --m3c-surface-container-highest: light-dark(#e0e4d5, #22271e);
+    --m3c-on-surface: light-dark(#2f342a, #e3e7d8);
+    --m3c-on-surface-variant: light-dark(#5c6155, #a8ad9f);
+    --m3c-outline: light-dark(#777d70, #72776b);
+    --m3c-outline-variant: light-dark(#afb4a6, #444a3f);
+    --m3c-inverse-surface: light-dark(#0c0f0a, #f9faf1);
+    --m3c-inverse-on-surface: light-dark(#9c9e96, #54564f);
+    --m3c-primary: light-dark(#4b6736, #b5ce9f);
+    --m3c-on-primary: light-dark(#edffda, #314622);
+    --m3c-primary-container: light-dark(#cbedaf, #435933);
+    --m3c-on-primary-container: light-dark(#3e592a, #d1ebba);
+    --m3c-inverse-primary: light-dark(#dcfebf, #4f653f);
+    --m3c-secondary: light-dark(#57634c, #bdcbaf);
+    --m3c-on-secondary: light-dark(#f0fedf, #38442f);
+    --m3c-secondary-container: light-dark(#d9e7ca, #333f2a);
+    --m3c-on-secondary-container: light-dark(#49553f, #b6c4a8);
+    --m3c-tertiary: light-dark(#676029, #fff9e7);
+    --m3c-on-tertiary: light-dark(#fff9e3, #676029);
+    --m3c-tertiary-container: light-dark(#faf0aa, #f7eda7);
+    --m3c-on-tertiary-container: light-dark(#605923, #5e5821);
+    --m3c-error: light-dark(#a73b21, #f97758);
+    --m3c-on-error: light-dark(#fff7f6, #450900);
+    --m3c-error-container: light-dark(#fd795a, #85230a);
+    --m3c-on-error-container: light-dark(#6e1400, #ff9b82);
+    --m3c-shadow: #000;
+    --m3c-scrim: #000;
+    --m3c-on-on-primary: light-dark(#4a6736, #b5ce9f);
+    --m3c-primary-container-subtle: light-dark(#c3e4a8, #1d3110);
+    --m3c-on-primary-container-subtle: light-dark(#395426, #9ab385);
+    --m3c-secondary-container-subtle: light-dark(#d1dfc2, #242f1c);
+    --m3c-on-secondary-container-subtle: light-dark(#44503a, #a2af94);
+    --m3c-tertiary-container-subtle: light-dark(#e6dc98, #322d00);
+    --m3c-on-tertiary-container-subtle: light-dark(#544e18, #b5ad6d);
+    --m3c-error-container-subtle: light-dark(#ffcfc4, #5a0e00);
+    --m3c-on-error-container-subtle: light-dark(#8e2910, #ff8a6e);
+  }
 }

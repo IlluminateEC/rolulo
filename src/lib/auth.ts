@@ -1,4 +1,4 @@
-import {dev} from '$app/environment';
+import {dev} from '$app/env';
 import {goto} from '$app/navigation';
 import {AtprotoDohHandleResolver, BrowserOAuthClient, OAuthSession} from '@atproto/oauth-client-browser';
 
@@ -6,28 +6,26 @@ export let session: OAuthSession|undefined;
 let client: BrowserOAuthClient;
 
 (async () => {
+  const handleResolver = new AtprotoDohHandleResolver(
+    { dohEndpoint: 'https://cloudflare-dns.com/dns-query' });
+
+  const onSessionDeleted = (_sub: string, _cause: unknown) => {
+    goto('/');
+  };
+
   if (dev) {
     client = new BrowserOAuthClient({
       clientMetadata: undefined,
-      handleResolver: new AtprotoDohHandleResolver(
-          {dohEndpoint: 'https://cloudflare-dns.com/dns-query'})
+      handleResolver,
+      onSessionDeleted,
     });
   } else {
     client = await BrowserOAuthClient.load({
       clientId: 'https://rolulo.pages.dev/atproto-metadata.json',
-      handleResolver: new AtprotoDohHandleResolver(
-          {dohEndpoint: 'https://cloudflare-dns.com/dns-query'})
+      handleResolver,
+      onSessionDeleted,
     });
   }
-
-  client.addEventListener(
-      'deleted',
-      (
-          event: CustomEvent<{sub: string}>,
-          ) => {
-        goto('/');
-      },
-  );
 
   const result = await client.init();
 

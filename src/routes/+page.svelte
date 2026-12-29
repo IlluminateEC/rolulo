@@ -6,9 +6,9 @@
 	}
 
 	import { Button, Card } from 'm3-svelte';
-	import HandleEntry from '$lib/HandleEntry.svelte';
+	import HandleEntry from '#lib/HandleEntry.svelte';
 	import { goto } from '$app/navigation';
-	import { login, session } from '$lib/auth';
+	import { login, session } from '#lib/auth.ts';
 
 	let handle_entry: HandleEntry | undefined;
 	let handle = $derived(handle_entry?.getHandle());
@@ -24,7 +24,7 @@
 </svelte:head>
 
 <div style="align-self: center;">
-	<Card type="filled" on:click={() => console.log('wawa')}>
+	<Card variant="filled">
 		<div style="display: flex; gap: 12px; flex-direction: column; max-width: 80ch;">
 			<h1>Welcome to Rulolo!</h1>
 			<span>
@@ -38,8 +38,7 @@
 				}}
 			/>
 			<div style="display: flex; justify-content: end;">
-				<!-- <ButtonLink type="filled" href="./login">Log in with AT Protocol (Bluesky)</ButtonLink> -->
-				<Button type="filled" on:click={async () => await login(handle!)}
+				<Button variant="filled" onclick={async () => await login(handle!)} style="height: 40px;"
 					>Log in with AT Protocol (Bluesky)</Button
 				>
 			</div>

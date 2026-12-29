@@ -1,10 +1,14 @@
-<script lang="ts"></script>
+<script lang="ts">
+	import type { Snippet } from "svelte";
+
+    let { navigation, children }: { navigation: Snippet, children: Snippet } = $props();
+</script>
 
 <div class="navigation-pane">
-	<slot name="navigation"></slot>
+	{@render navigation()}
 </div>
 <div class="content-pane">
-	<slot></slot>
+	{@render children()}
 </div>
 
 <style>

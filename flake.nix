@@ -2,25 +2,21 @@
     description = "Rolulo AT Protocol Character System";
 
     inputs = {
-        flake-utils.url = "github:numtide/flake-utils";
+        nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     };
 
-    outputs = { self, nixpkgs, flake-utils }:
-        flake-utils.lib.eachDefaultSystem (system:
-            let
-                pkgs = nixpkgs.legacyPackages.${system};
-                packages = with pkgs; [
-                    pnpm
-                ];
-            in
-                {
-                    devShell = pkgs.mkShell {
-                        buildInputs = packages;
-                        LD_LIBRARY_PATH = "${pkgs.lib.makeLibraryPath packages}:$LD_LIBRARY_PATH";
-                    };
-                    packages = {
-                        default = packages;
-                    };
-                }
-        );
+    outputs = { self, nixpkgs }:
+        let
+        	system = "x86_64-linux";
+            pkgs = import nixpkgs { inherit system; };
+            packages = with pkgs; [
+                pnpm
+            ];
+        in
+            {
+                devShells.${system}.default = pkgs.mkShell {
+                    buildInputs = packages;
+                    LD_LIBRARY_PATH = "${pkgs.lib.makeLibraryPath packages}:$LD_LIBRARY_PATH";
+                };
+            };
 }

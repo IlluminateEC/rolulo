@@ -1,7 +1,8 @@
 <script lang="ts">
-	let handle_internal: string | undefined;
+	let handle_internal: string | undefined = $state();
 	let entry: HTMLInputElement;
-	export let onSubmit: (() => Promise<void>) | undefined;
+
+	let { onSubmit }: { onSubmit: (() => Promise<void>) | undefined } = $props();
 
 	function isBskySocial(): boolean {
 		if (handle_internal === undefined) {
@@ -26,12 +27,12 @@
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="handle-entry" on:click={() => entry.focus()}>
+<div class="handle-entry" onclick={() => entry.focus()}>
 	<input
 		type="text"
 		bind:value={handle_internal}
 		bind:this={entry}
-		on:keypress={async (event) => {
+		onkeypress={async (event) => {
 			if (event.key === 'Enter') {
 				if (onSubmit !== undefined) {
 					await onSubmit();
@@ -50,7 +51,7 @@
 		position: relative;
 		display: flex;
 
-		background-color: rgb(var(--m3-scheme-surface-container-high));
+		background-color: var(--m3-surface-container-high);
 		padding: 8px;
 		border-radius: 8px;
 		cursor: text;
@@ -64,14 +65,14 @@
 	}
 
 	.handle-entry:focus-within {
-		outline-color: rgb(var(--m3-scheme-primary));
+		outline-color: var(--m3-primary);
 		outline-style: solid;
 		outline-offset: 1px;
 		outline-width: 2px;
 	}
 
 	span {
-		color: var(--m3-scheme-on-surface-variant);
+		color: var(--m3-on-surface-variant);
 		user-select: none;
 	}
 </style>
